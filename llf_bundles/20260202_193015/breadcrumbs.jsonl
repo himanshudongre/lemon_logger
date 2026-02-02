@@ -1,0 +1,5 @@
+{"cat":"log","level":"INFO","msg":"Starting Crash Demo","tid":792211718225549701,"ts":1770040812118}
+{"cat":"log","level":"WARN","msg":"This app will crash in 3 seconds...","tid":792211718225549701,"ts":1770040812118}
+{"cat":"log","level":"INFO","msg":"Counting down: 2","tid":792211718225549701,"ts":1770040813118}
+{"cat":"log","level":"INFO","msg":"Counting down: 1","tid":792211718225549701,"ts":1770040814122}
+{"cat":"log","level":"FATAL","msg":"CRASHING NOW!","tid":792211718225549701,"ts":1770040815127}

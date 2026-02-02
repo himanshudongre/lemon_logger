@@ -1,0 +1,467 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://lemon-logger.dev/schemas/incident.schema.json",
+    "title": "Lemon Logger Incident",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "incident_id",
+        "timestamp_utc",
+        "severity",
+        "signature",
+        "summary_human",
+        "artifacts"
+    ],
+    "properties": {
+        "schema_version": {
+            "type": "string",
+            "description": "Schema version for forward compatibility.",
+            "default": "1.0.0"
+        },
+        "incident_id": {
+            "type": "string",
+            "description": "Unique incident identifier. Prefer UUIDv4.",
+            "minLength": 8
+        },
+        "timestamp_utc": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Incident creation time in UTC."
+        },
+        "severity": {
+            "type": "string",
+            "enum": [
+                "debug",
+                "info",
+                "warning",
+                "error",
+                "fatal"
+            ],
+            "description": "Severity for routing and prioritization."
+        },
+        "reason": {
+            "type": "string",
+            "enum": [
+                "manual",
+                "crash",
+                "anomaly",
+                "ci_failure",
+                "assert",
+                "uncaught_exception",
+                "watchdog"
+            ],
+            "description": "Primary trigger reason."
+        },
+        "summary_human": {
+            "type": "string",
+            "description": "Short plain-English summary. Should fit in 1 to 3 lines.",
+            "minLength": 3,
+            "maxLength": 600
+        },
+        "signature": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "signature_id",
+                "kind"
+            ],
+            "properties": {
+                "signature_id": {
+                    "type": "string",
+                    "description": "Stable fingerprint for dedupe and clustering, for example stack-hash + error-code + module."
+                },
+                "kind": {
+                    "type": "string",
+                    "enum": [
+                        "log",
+                        "crash",
+                        "anomaly",
+                        "ci"
+                    ],
+                    "description": "Kind of incident."
+                },
+                "stack_hash": {
+                    "type": "string",
+                    "description": "Hash of the normalized stack trace frames (if available)."
+                },
+                "error_code": {
+                    "type": [
+                        "string",
+                        "integer"
+                    ],
+                    "description": "Error code if present (errno, HRESULT, app code, etc)."
+                },
+                "module": {
+                    "type": "string",
+                    "description": "Primary module or component identifier."
+                },
+                "message_template_id": {
+                    "type": "string",
+                    "description": "Optional template identifier for log message dedupe."
+                }
+            }
+        },
+        "symptoms": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "top_log_lines": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "maxLength": 4000
+                    },
+                    "maxItems": 50,
+                    "description": "Most relevant log lines or condensed lines."
+                },
+                "counters": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": [
+                            "number",
+                            "integer",
+                            "string",
+                            "boolean",
+                            "null"
+                        ]
+                    },
+                    "description": "Key counters at time of incident (fps, latency_ms, mem_mb, etc)."
+                },
+                "signals": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "maxLength": 256
+                    },
+                    "maxItems": 50,
+                    "description": "High level anomaly signals, for example latency_spike, oom_risk, deadlock_suspected."
+                }
+            }
+        },
+        "context": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "runtime": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": [
+                            "string",
+                            "number",
+                            "integer",
+                            "boolean",
+                            "null"
+                        ]
+                    },
+                    "description": "Allowlisted runtime metadata like pid, tid, hostname, platform, cpu, gpu."
+                },
+                "build": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "app_name": {
+                            "type": "string"
+                        },
+                        "app_version": {
+                            "type": "string"
+                        },
+                        "git_sha": {
+                            "type": "string"
+                        },
+                        "build_id": {
+                            "type": "string"
+                        },
+                        "build_type": {
+                            "type": "string",
+                            "enum": [
+                                "debug",
+                                "release",
+                                "relwithdebinfo",
+                                "minsizerel"
+                            ]
+                        },
+                        "compiler": {
+                            "type": "string"
+                        },
+                        "target_os": {
+                            "type": "string"
+                        },
+                        "target_arch": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "config": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": [
+                            "string",
+                            "number",
+                            "integer",
+                            "boolean",
+                            "null"
+                        ]
+                    },
+                    "description": "Allowlisted config keys only. Never include secrets."
+                },
+                "ml": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "model_name": {
+                            "type": "string"
+                        },
+                        "model_hash": {
+                            "type": "string"
+                        },
+                        "engine_hash": {
+                            "type": "string"
+                        },
+                        "precision": {
+                            "type": "string",
+                            "enum": [
+                                "fp32",
+                                "fp16",
+                                "int8",
+                                "unknown"
+                            ]
+                        },
+                        "device": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "repro_steps": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "maxLength": 1000
+            },
+            "maxItems": 30,
+            "description": "If known, steps to reproduce."
+        },
+        "hypotheses": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "title",
+                    "confidence"
+                ],
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "details": {
+                        "type": "string",
+                        "maxLength": 2000
+                    },
+                    "confidence": {
+                        "type": "number",
+                        "minimum": 0.0,
+                        "maximum": 1.0
+                    },
+                    "evidence": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "maxLength": 400
+                        },
+                        "maxItems": 12
+                    }
+                }
+            }
+        },
+        "next_actions": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "maxLength": 600
+            },
+            "maxItems": 15,
+            "description": "Concrete actions to validate and fix."
+        },
+        "likely_owners": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "team"
+                ],
+                "properties": {
+                    "team": {
+                        "type": "string",
+                        "maxLength": 120
+                    },
+                    "owner": {
+                        "type": "string",
+                        "maxLength": 120
+                    },
+                    "confidence": {
+                        "type": "number",
+                        "minimum": 0.0,
+                        "maximum": 1.0
+                    }
+                }
+            },
+            "maxItems": 8
+        },
+        "suggested_fix": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "summary": {
+                    "type": "string",
+                    "maxLength": 800
+                },
+                "notes": {
+                    "type": "string",
+                    "maxLength": 2500
+                },
+                "risk_level": {
+                    "type": "string",
+                    "enum": [
+                        "low",
+                        "medium",
+                        "high",
+                        "unknown"
+                    ]
+                },
+                "touched_areas": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "maxItems": 20
+                }
+            },
+            "description": "Guidance only. Should not be treated as authoritative patch content."
+        },
+        "llm": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "mode": {
+                    "type": "string",
+                    "enum": [
+                        "off",
+                        "on_demand",
+                        "on_trigger",
+                        "always"
+                    ]
+                },
+                "provider": {
+                    "type": "string"
+                },
+                "model": {
+                    "type": "string"
+                },
+                "request_id": {
+                    "type": "string"
+                },
+                "token_usage": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "input_tokens": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "output_tokens": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    }
+                },
+                "redaction_applied": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "artifacts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "bundle_format",
+                "files"
+            ],
+            "properties": {
+                "bundle_format": {
+                    "type": "string",
+                    "enum": [
+                        "dir",
+                        "zip"
+                    ],
+                    "description": "How the bundle is stored."
+                },
+                "bundle_path": {
+                    "type": "string"
+                },
+                "files": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                            "name"
+                        ],
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "maxLength": 200
+                            },
+                            "sha256": {
+                                "type": "string",
+                                "maxLength": 64
+                            },
+                            "size_bytes": {
+                                "type": "integer",
+                                "minimum": 0
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "links": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "kind",
+                    "value"
+                ],
+                "properties": {
+                    "kind": {
+                        "type": "string",
+                        "enum": [
+                            "runbook",
+                            "issue",
+                            "mr",
+                            "ci_job",
+                            "doc",
+                            "similar_signature"
+                        ]
+                    },
+                    "value": {
+                        "type": "string",
+                        "maxLength": 500
+                    }
+                }
+            },
+            "maxItems": 20
+        }
+    }
+}

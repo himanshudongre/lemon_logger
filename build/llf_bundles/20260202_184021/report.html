@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lemon Analysis Report</title>
+    <style>
+        :root { --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --accent: #facc15; --danger: #ef4444; --success: #22c55e; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2rem; line-height: 1.6; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1, h2, h3 { color: var(--accent); }
+        .header { border-bottom: 2px solid var(--accent); padding-bottom: 1rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .card { background: var(--card); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+        .value { font-size: 1.2rem; font-weight: bold; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        code { background: #000; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: monospace; color: #f87171; }
+        pre { background: #000; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; }
+        .breadcrumb { padding: 0.5rem; border-left: 3px solid #475569; margin: 0.2rem 0; font-family: monospace; font-size: 0.85rem; }
+        .bc-CRITICAL { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.1); }
+        .bc-ERROR { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.1); }
+        .bc-WARN { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.1); }
+        .bc-INFO { border-left-color: #3b82f6; }
+        .ai-analysis { font-size: 1.1rem; border-left: 4px solid var(--accent); padding-left: 1.5rem; white-space: pre-wrap; }
+        .tag { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 99px; font-size: 0.75rem; font-weight: bold; background: #334155; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>🍋 Lemon Analysis</h1>
+                <p>Automated Root Cause Report</p>
+            </div>
+            <div style="text-align: right;">
+                <div class="label">Incident ID</div>
+                <div class="value">20260202_184021</div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="label">Reason</div>
+                <div class="value" style="color: var(--danger)">Signal 6 (Abort trap: 6)</div>
+            </div>
+            <div class="card">
+                <div class="label">Time (UTC)</div>
+                <div class="value">1770037821</div>
+            </div>
+            <div class="card">
+                <div class="label">AI Model</div>
+                <div class="value">gemini:gemini-2.5-flash</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🤖 AI Root Cause Analysis</h2>
+            <div class="ai-analysis">As an expert C++ SRE and debugger, I've analyzed the provided crash dump. The key pieces of information are the `SIGABRT` signal, and the complete lack of a stack trace and breadcrumbs.
+
+### 1. Likely Root Cause
+
+The most likely root cause is a **memory corruption issue**, specifically a **double-free or heap corruption**, detected by the C++ runtime's memory allocator (e.g., `glibc`'s `malloc`). When such an inconsistency is detected, the allocator invokes `abort()` as a safety mechanism to prevent further, more catastrophic, system instability.
+
+The absence of a stack trace and recent breadcrumbs strongly suggests that this issue occurred very early in the program's execution, possibly:
+*   During static initialization or destruction of global objects.
+*   Within a constructor or destructor of a frequently used low-level utility or library component.
+*   Before the application's main logic or logging infrastructure was fully operational.
+
+### 2. Specific Breadcrumbs Hinting at State
+
+1.  **`Reason: Signal 6 (Abort trap: 6)`**: This is the strongest indicator. `SIGABRT` means the program terminated itself intentionally, usually via a call to `abort()`. This is common when `assert()` fails, `std::terminate()` is invoked, or when a memory allocator detects an unrecoverable heap corruption (e.g., a double-free, freeing an invalid pointer, or heap overflow/underflow detected during a subsequent allocation/deallocation).
+2.  **`No stacktrace found`**: This is a critical absence. It suggests that the crash occurred in a context where the stack unwinder failed, or the actual error was deeply embedded within library code (like `malloc` diagnostics) which then called `abort()`, making the application-specific stack frames inaccessible or irrelevant from the crash reporter's perspective. It pushes the problem towards low-level rather than deep application logic.
+3.  **`RECENT BREADCRUMBS: []` (empty)**: This reinforces the "early crash" hypothesis. If the application had been running for a while or processed significant logic, we would expect some breadcrumbs (logs, state changes) leading up to the crash. An empty list strongly points to an issue during startup, static initialization, or in a very low-level utility that doesn't emit application-specific logs.
+
+### 3. Suggested Code Fix
+
+Given the lack of a specific stack trace, a direct code fix is impossible to pinpoint. However, the immediate action should be to instrument the application to capture more diagnostic information.
+
+1.  **Enable AddressSanitizer (ASan) during development and testing:**
+    *   **How:** Compile your C++ code with `g++ -fsanitize=address -fno-omit-frame-pointer -O1 -g ...` (or clang equivalent).
+    *   **Why:** ASan is designed to detect memory errors like use-after-free, double-free, heap overflows/underflows *at the point they occur*, providing a precise stack trace that identifies the problematic allocation/deallocation or memory access. This will almost certainly provide the exact line of code causing the corruption that eventually leads to `SIGABRT`.
+
+2.  **Review Global/Static Object Lifecycles:**
+    *   **Focus:** Carefully inspect all global or static C++ objects, especially those that perform dynamic memory allocations (e.g., `new`/`delete` in their constructors/destructors, or manage resources like file handles, network connections).
+    *   **Look for:**
+        *   **Static Initialization Order Fiasco (SIOF):** Accessing an uninitialized static object from another static object's constructor.
+        *   Double-frees in destructors.
+        *   Resources being deleted by multiple static objects.
+        *   Exceptions thrown from constructors/destructors of global/static objects which can lead to `std::terminate` (and thus `abort`).
+
+3.  **Utilize `MALLOC_CHECK_` environment variable (Linux specific, less precise than ASan):**
+    *   **How:** Set `export MALLOC_CHECK_=2` before running your program.
+    *   **Why:** This instructs `glibc`'s `malloc` to perform more rigorous consistency checks and to call `abort()` immediately upon detection of certain errors. While it won't give the precision of ASan, it might sometimes provide a slightly more useful stack trace *around* the `malloc`/`free` call that detected the error.
+
+By employing ASan, you will likely get a detailed report pinpointing the exact memory error (e.g., double-free, heap corruption) and its corresponding call stack, which will then allow you to apply a specific code fix.</div>
+        </div>
+
+        <div class="card">
+            <h2>📜 Stack Trace</h2>
+            <pre>No stacktrace found.</pre>
+        </div>
+
+        <div class="card">
+            <h2>🍞 Recent Breadcrumbs</h2>
+            <div class="breadcrumbs-list">
+                
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem; opacity: 0.5; font-size: 0.8rem;">
+            Generated by Lemon Logger (llf_analyze.py)
+        </div>
+    </div>
+</body>
+</html>

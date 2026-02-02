@@ -1,0 +1,3 @@
+{"ts":"2026-02-02T08:29:58.611Z","level":"warning","module":"pre_process","msg":"received empty tensor","kv":{"frame_id":1842}}
+{"ts":"2026-02-02T08:29:58.789Z","level":"error","module":"post_process","msg":"invalid bbox size","kv":{"frame_id":1842,"w":0,"h":0}}
+{"ts":"2026-02-02T08:29:58.991Z","level":"fatal","module":"crash","msg":"SIGSEGV captured, writing bundle","kv":{"bundle":"example_crash_bundle"}}

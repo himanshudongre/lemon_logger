@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lemon Analysis: 20260202_193015</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root { --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --accent: #facc15; --danger: #ef4444; --success: #22c55e; --info: #3b82f6; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2rem; line-height: 1.6; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        h1, h2, h3 { color: var(--accent); }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--accent); padding-bottom: 1rem; margin-bottom: 2rem; }
+        .card { background: var(--card); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+        .stat-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+        .stat-value { font-size: 1.5rem; font-weight: bold; }
+        pre { background: #000; padding: 1rem; border-radius: 8px; overflow-x: auto; color: #fca5a5; font-size: 0.9rem; }
+        .ai-analysis { font-size: 1.1rem; border-left: 4px solid var(--accent); padding-left: 1.5rem; white-space: pre-wrap; }
+        .breadcrumb { padding: 0.5rem; border-left: 3px solid #475569; margin: 0.2rem 0; font-family: monospace; font-size: 0.85rem; display: flex; justify-content: space-between; }
+        .bc-CRITICAL, .bc-ERROR, .bc-FATAL { border-left-color: var(--danger); background: rgba(239, 68, 68, 0.1); }
+        .bc-WARN { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.1); }
+        .bc-INFO { border-left-color: var(--info); }
+        .tag { padding: 2px 8px; border-radius: 12px; font-size: 0.7rem; font-weight: bold; background: #334155; }
+        
+        /* Charts */
+        .chart-container { position: relative; height: 250px; width: 100%; }
+        .flex-charts { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .chart-box { flex: 1; min-width: 300px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>🍋 Lemon Analysis</h1>
+                <p>Automated Incident Report for 20260202_193015</p>
+            </div>
+            <div style="text-align: right;">
+                <div class="stat-label">Analysis Model</div>
+                <div class="stat-value" style="font-size: 1rem; color: var(--accent);">gemini:gemini-2.5-flash</div>
+            </div>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="grid">
+            <div class="card">
+                <div class="stat-label">Crash Reason</div>
+                <div class="stat-value" style="color: var(--danger)">Signal 6 (Abort trap: 6)</div>
+            </div>
+            <div class="card">
+                <div class="stat-label">Peak Memory (RSS)</div>
+                <div class="stat-value" style="color: var(--info)">1.86 MB</div>
+            </div>
+            <div class="card">
+                <div class="stat-label">Impact</div>
+                <div class="stat-value">BUG</div>
+            </div>
+        </div>
+
+        <div class="flex-charts">
+            <div class="card chart-box">
+                <h3>Breadcrumb Timeline</h3>
+                <div class="chart-container">
+                    <canvas id="timelineChart"></canvas>
+                </div>
+            </div>
+            <div class="card chart-box">
+                <h3>Log Level Distribution</h3>
+                <div class="chart-container">
+                    <canvas id="levelChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🤖 AI Root Cause Analysis</h2>
+            <div class="ai-analysis">
+        <table style="width:100%; border-collapse: collapse; margin-top: 10px;">
+            <tr style="border-bottom: 1px solid #334155;">
+                <td style="padding: 10px; width: 20%; color: var(--accent); font-weight: bold;">Root Cause</td>
+                <td style="padding: 10px;">The application intentionally crashed by calling `abort()` after logging a fatal error, which resulted in a `SIGABRT` signal being caught recursively by its custom signal handler.</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #334155;">
+                <td style="padding: 10px; width: 20%; color: var(--accent); font-weight: bold;">Analysis</td>
+                <td style="padding: 10px;">The application logs a 'FATAL: CRASHING NOW!' message, indicating an explicit decision to terminate. Immediately after this, the program calls `abort()` (Frame 3) within what appears to be its custom signal handler (`llf::crash::SignalHandler` at Frame 4). Calling `abort()` generates a `SIGABRT` (Signal 6), which is then caught by the *same* `SignalHandler` again (Frame 0), leading to a problematic re-entrant or nested signal handling scenario. This shows a flaw in the signal handling logic itself, as `abort()` should ideally lead to termination, not re-entry into the handler.</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; width: 20%; color: var(--success); font-weight: bold;">Fix Recommendation</td>
+                <td style="padding: 10px; font-family: monospace; background: rgba(0,0,0,0.2);">Modify the `llf::crash::SignalHandler` function to avoid calling `abort()` directly. Instead, after performing any necessary signal-safe cleanup (like flushing logs), it should call `_exit(1)` to terminate the process immediately and safely, preventing recursive signal handling and potential undefined behavior from re-entering the handler.</td>
+            </tr>
+        </table>
+        </div>
+        </div>
+
+        <div class="card">
+            <h2>📜 Stack Trace</h2>
+            <pre>0   crash_demo                          0x000000010054bd84 _ZN3llf5crash13SignalHandlerEi + 212
+1   libsystem_platform.dylib            0x00000001815fb744 _sigtramp + 56
+2   libsystem_pthread.dylib             0x00000001815f1888 pthread_kill + 296
+3   libsystem_c.dylib                   0x00000001814f6850 abort + 124
+4   crash_demo                          0x000000010054c134 _ZN3llf5crash13SignalHandlerEi + 1156
+5   libsystem_platform.dylib            0x00000001815fb744 _sigtramp + 56
+6   crash_demo                          0x0000000100539234 main + 836
+7   dyld                                0x0000000181229d54 start + 7184
+</pre>
+        </div>
+
+        <div class="card">
+            <h2>🍞 Recent Breadcrumbs</h2>
+            <div class="breadcrumbs-list">
+                <div class="breadcrumb bc-FATAL"><span class="tag">FATAL</span> <span></span> <span style="opacity:0.5; font-size:0.75rem">1770040815127</span></div>
+<div class="breadcrumb bc-INFO"><span class="tag">INFO</span> <span></span> <span style="opacity:0.5; font-size:0.75rem">1770040814122</span></div>
+<div class="breadcrumb bc-INFO"><span class="tag">INFO</span> <span></span> <span style="opacity:0.5; font-size:0.75rem">1770040813118</span></div>
+<div class="breadcrumb bc-WARN"><span class="tag">WARN</span> <span></span> <span style="opacity:0.5; font-size:0.75rem">1770040812118</span></div>
+<div class="breadcrumb bc-INFO"><span class="tag">INFO</span> <span></span> <span style="opacity:0.5; font-size:0.75rem">1770040812118</span></div>
+
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        // Data passed from Python
+        const logLevels = {"INFO": 3, "WARN": 1, "FATAL": 1}; 
+        const timelineLabels = ["0%", "10%", "20%", "30%", "40%", "50%", "60%", "70%", "80%", "90%"];
+        const timelineData = [2, 0, 0, 1, 0, 0, 1, 0, 0, 1];
+
+        // 1. Level Distribution Pie Chart
+        new Chart(document.getElementById('levelChart'), {
+            type: 'doughnut',
+            data: {
+                labels: Object.keys(logLevels),
+                datasets: [{
+                    data: Object.values(logLevels),
+                    backgroundColor: ['#3b82f6', '#22c55e', '#f59e0b', '#ef4444', '#7f1d1d'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'right', labels: { color: '#e2e8f0' } } }
+            }
+        });
+
+        // 2. Timeline Bar Chart (Volume of logs per bucket)
+        new Chart(document.getElementById('timelineChart'), {
+            type: 'bar',
+            data: {
+                labels: timelineLabels,
+                datasets: [{
+                    label: 'Events',
+                    data: timelineData,
+                    backgroundColor: '#facc15',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { grid: { color: '#334155' }, ticks: { color: '#94a3b8' } },
+                    x: { grid: { display: false }, ticks: { display: false } }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+    </script>
+</body>
+</html>

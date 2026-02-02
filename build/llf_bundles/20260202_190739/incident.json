@@ -1,0 +1,9 @@
+{
+    "incident_id": "20260202_190739",
+    "reason": "Signal 6 (Abort trap: 6)",
+    "resources": {
+        "max_rss_kb": 1840
+    },
+    "summary_human": "Automated capture: Signal 6 (Abort trap: 6)",
+    "timestamp_utc": "1770039459"
+}

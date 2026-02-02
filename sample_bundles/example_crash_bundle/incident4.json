@@ -1,0 +1,62 @@
+{
+    "schema_version": "1.0.0",
+    "incident_id": "6f2c1a22-6e1b-47f0-9d70-1b2be3edb9b4",
+    "timestamp_utc": "2026-02-02T09:55:00Z",
+    "severity": "error",
+    "reason": "manual",
+    "summary_human": "Python crashed with KeyError while parsing config. Missing key 'model_path'. Likely config schema mismatch or typo.",
+    "signature": {
+        "signature_id": "log:python:KeyError:model_path:config_parser",
+        "kind": "log",
+        "error_code": "KeyError",
+        "module": "config_parser",
+        "message_template_id": "missing_required_key"
+    },
+    "symptoms": {
+        "top_log_lines": [
+            "KeyError: 'model_path'",
+            "File \"app.py\", line 21, in <module>",
+            "cfg['model_path']"
+        ],
+        "signals": [
+            "python_exception"
+        ]
+    },
+    "context": {
+        "runtime": {
+            "platform": "linux",
+            "arch": "x86_64"
+        },
+        "build": {
+            "app_name": "python_demo",
+            "app_version": "0.0.1",
+            "git_sha": "bead1234"
+        },
+        "config": {
+            "config_file": "config.yaml"
+        }
+    },
+    "next_actions": [
+        "Validate config against schema before access",
+        "Provide a clear error message listing required keys",
+        "Set default model_path or document it in README"
+    ],
+    "artifacts": {
+        "bundle_format": "dir",
+        "bundle_path": "./sample_bundles/python_exception_bundle",
+        "files": [
+            {
+                "name": "incident.json",
+                "size_bytes": 1400
+            },
+            {
+                "name": "env.json",
+                "size_bytes": 350
+            },
+            {
+                "name": "stacktrace.txt",
+                "size_bytes": 900
+            }
+        ]
+    }
+}

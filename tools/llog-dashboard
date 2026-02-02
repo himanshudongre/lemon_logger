@@ -1,0 +1,31 @@
+#!/bin/bash
+
+# Lemon Logger Dashboard Generator
+# Scans llf_bundles and creates an index.html dashboard
+
+# Locate the python script
+SCRIPT_DIR="$(dirname "$0")"
+# Locate the python script
+SCRIPT_DIR="$(dirname "$0")"
+PY_SCRIPT="$SCRIPT_DIR/python/llf_server.py"
+
+# Default bundles dir
+BUNDLES_DIR="./llf_bundles" # Pass absolute path ideally but relative works from root
+
+if [ ! -f "$PY_SCRIPT" ]; then
+    echo "Error: llf_server.py not found at $PY_SCRIPT"
+    exit 1
+fi
+
+echo "🍋 Launching Lemon Dashboard..."
+
+# Open browser after a slight delay
+if [[ "$OSTYPE" == "darwin"* ]]; then
+    (sleep 1 && open "http://localhost:8080") &
+elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
+    (sleep 1 && xdg-open "http://localhost:8080") &
+fi
+
+# Run Server (blocking)
+python3 "$PY_SCRIPT" --dir "$BUNDLES_DIR"
+

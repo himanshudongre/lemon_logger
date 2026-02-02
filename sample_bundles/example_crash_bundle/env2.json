@@ -1,0 +1,10 @@
+{
+    "captured_at_utc": "2026-02-02T09:10:00Z",
+    "hostname": "ci-runner-14",
+    "os": "Linux",
+    "os_version": "Ubuntu 22.04",
+    "arch": "x86_64",
+    "cmdline": "cmake --build build -j 8",
+    "build_id": "ci-20260202-0910",
+    "git_sha": "deadbeef"
+}

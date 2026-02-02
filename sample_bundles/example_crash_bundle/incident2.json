@@ -1,0 +1,70 @@
+{
+    "schema_version": "1.0.0",
+    "incident_id": "2f0f32f4-36a0-4c37-934b-2b7d39c3c2a1",
+    "timestamp_utc": "2026-02-02T09:10:00Z",
+    "severity": "error",
+    "reason": "ci_failure",
+    "summary_human": "C++ build failed: no matching function call to llf::Logger::Init. Likely API mismatch or missing include for config type.",
+    "signature": {
+        "signature_id": "ci:clang:error:no-matching-function:llf::Logger::Init",
+        "kind": "ci",
+        "error_code": "clang",
+        "module": "build",
+        "message_template_id": "no_matching_function_call"
+    },
+    "symptoms": {
+        "top_log_lines": [
+            "error: no matching function for call to 'llf::Logger::Init'",
+            "note: candidate function not viable: no known conversion from 'const char[15]' to 'const llf::Config &'",
+            "In file included from src/main.cpp:3:"
+        ],
+        "counters": {
+            "ci_attempt": 1
+        },
+        "signals": [
+            "compile_error"
+        ]
+    },
+    "context": {
+        "runtime": {
+            "platform": "linux",
+            "arch": "x86_64"
+        },
+        "build": {
+            "app_name": "lemon_logger_consumer",
+            "app_version": "0.0.1",
+            "git_sha": "deadbeef",
+            "build_id": "ci-20260202-0910",
+            "build_type": "relwithdebinfo",
+            "compiler": "clang-17",
+            "target_os": "linux",
+            "target_arch": "x86_64"
+        },
+        "config": {
+            "cmake_option_llf_header_only": false
+        }
+    },
+    "next_actions": [
+        "Include <llf/llf.hpp> or the correct header that defines llf::Config",
+        "Update the call site to Logger::Init(const llf::Config&) or use InitFromEnvOrFile() convenience API if present",
+        "Verify the installed Lemon Logger version matches the consumer code usage"
+    ],
+    "artifacts": {
+        "bundle_format": "dir",
+        "bundle_path": "./sample_bundles/cpp_build_error_bundle",
+        "files": [
+            {
+                "name": "incident.json",
+                "size_bytes": 1600
+            },
+            {
+                "name": "env.json",
+                "size_bytes": 400
+            },
+            {
+                "name": "ci_log.txt",
+                "size_bytes": 1800
+            }
+        ]
+    }
+}

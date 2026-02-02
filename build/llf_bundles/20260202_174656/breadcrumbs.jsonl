@@ -1,0 +1,8 @@
+{"cat":"span","msg":"Start: InitPhase","tid":9378652811618616540,"ts":1770034616525}
+{"attempt":"1","cat":"default","msg":"Loading config","tid":9378652811618616540,"ts":1770034616525}
+{"cat":"span","msg":"End: InitPhase","tid":9378652811618616540,"ts":1770034616629}
+{"cat":"default","id":"0","msg":"Processing item","tid":9378652811618616540,"ts":1770034616629}
+{"cat":"default","id":"1","msg":"Processing item","tid":9378652811618616540,"ts":1770034616629}
+{"cat":"default","id":"2","msg":"Processing item","tid":9378652811618616540,"ts":1770034616629}
+{"cat":"default","id":"3","msg":"Processing item","tid":9378652811618616540,"ts":1770034616629}
+{"cat":"default","id":"4","msg":"Processing item","tid":9378652811618616540,"ts":1770034616629}

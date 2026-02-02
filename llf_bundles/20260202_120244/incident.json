@@ -1,0 +1,16 @@
+{
+    "incident_id": "f4068ed2-178a-473c-99d5-6fa68c5091b0",
+    "timestamp_utc": "2026-02-02T12:02:44.686933Z",
+    "reason": "uncaught_exception",
+    "summary_human": "Python Exception: This is a test exception for Lemon Logger",
+    "severity": "error",
+    "signature": {
+        "kind": "crash",
+        "signature_id": "-1295979003597340076"
+    },
+    "artifacts": {
+        "bundle_format": "dir",
+        "bundle_path": "./llf_bundles/20260202_120244",
+        "files": []
+    }
+}

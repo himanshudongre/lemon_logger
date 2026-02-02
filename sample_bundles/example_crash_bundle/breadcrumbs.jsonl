@@ -1,0 +1,5 @@
+{"ts":"2026-02-02T08:29:58.012Z","tid":23144,"level":"info","name":"state","kv":{"state":"startup","trace_id":"t-9d31"}}
+{"ts":"2026-02-02T08:29:58.420Z","tid":23144,"level":"info","name":"span_start","kv":{"span":"preprocess","frame_id":"1842"}}
+{"ts":"2026-02-02T08:29:58.612Z","tid":23144,"level":"warning","name":"pre_process_empty_tensor","kv":{"frame_id":"1842"}}
+{"ts":"2026-02-02T08:29:58.790Z","tid":23144,"level":"error","name":"post_process_invalid_bbox","kv":{"frame_id":"1842","w":0,"h":0}}
+{"ts":"2026-02-02T08:29:58.991Z","tid":23144,"level":"fatal","name":"crash_captured","kv":{"signal":"SIGSEGV"}}

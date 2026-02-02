@@ -1,0 +1,10 @@
+[ 12%] Building CXX object CMakeFiles/app.dir/src/main.cpp.o
+In file included from /repo/src/main.cpp:3:
+/repo/src/main.cpp:14:15: error: no matching function for call to 'llf::Logger::Init'
+  llf::Logger::Init("config.yaml");
+  ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/repo/include/llf/logger.hpp:41:15: note: candidate function not viable: no known conversion from 'const char[12]' to 'const llf::Config &' for 1st argument
+  static Status Init(const Config& cfg);
+              ^
+1 error generated.
+gmake[2]: *** [CMakeFiles/app.dir/build.make:76: CMakeFiles/app.dir/src/main.cpp.o] Error 1

@@ -1,0 +1,167 @@
+# Lemon Logger configuration example
+# Safe defaults: LLM is OFF, no source code is ever sent, allowlist only.
+
+lemon_logger:
+  core:
+    app_name: "my_app"
+    app_version: "0.1.0"
+    module: "unknown"
+    min_level: "info"         # trace|debug|info|warning|error|fatal
+    async:
+      enabled: true
+      queue_capacity: 8192
+      backpressure: "drop_debug_keep_error"  # drop_debug_keep_error|overwrite_oldest|block
+    sampling:
+      enabled: true
+      per_signature_per_sec: 5
+      burst: 20
+
+  context:
+    # Context propagation keys you can attach to all logs on a thread
+    propagated_keys:
+      - "trace_id"
+      - "span_id"
+      - "request_id"
+      - "frame_id"
+      - "vehicle_id"
+
+  sinks:
+    - type: "console"
+      enabled: true
+      format: "text"           # text|json
+      color: true
+
+    - type: "rotating_file"
+      enabled: true
+      path: "./logs/app.log"
+      max_size_mb: 20
+      max_files: 10
+      format: "jsonl"          # jsonl recommended for machine parsing
+
+    # Optional: callback sink, for embedding into your own pipeline
+    # - type: "callback"
+    #   enabled: false
+
+  breadcrumbs:
+    enabled: true
+    per_thread_capacity: 256
+    global_capacity: 512
+    max_kv_pairs_per_event: 16
+    max_value_len: 256
+
+  bundle:
+    enabled: true
+    output_dir: "./llf_bundles"
+    format: "dir"              # dir|zip
+    max_bundle_size_mb: 25
+    include_files:
+      incident_json: true
+      env_json: true
+      breadcrumbs_jsonl: true
+      recent_logs_jsonl: true
+      stacktrace_txt: true
+
+  crash:
+    enabled: false             # recommended OFF by default
+    handler: "posix_signal"    # posix_signal
+    signals:
+      - "SIGSEGV"
+      - "SIGABRT"
+      - "SIGILL"
+      - "SIGFPE"
+    symbolization:
+      enabled: false
+      mode: "offline"          # offline|symbol_server
+      symbol_server_url: ""    # required if mode is symbol_server
+
+  anomaly:
+    enabled: true
+    triggers:
+      - name: "latency_spike"
+        type: "threshold"
+        metric: "latency_ms"
+        threshold: 150.0
+        window_sec: 10
+        min_count: 5
+
+      - name: "memory_growth"
+        type: "rate"
+        metric: "rss_mb"
+        rate_per_min: 200.0
+        window_sec: 60
+        min_count: 3
+
+  incident_engine:
+    enabled: true
+    store:
+      enabled: true
+      type: "sqlite"
+      path: "./llf_incidents.db"
+    clustering:
+      enabled: true
+      min_similarity: 0.85
+
+  privacy:
+    # Default deny: only allowlisted keys can go to LLM.
+    allowlist:
+      context_keys:
+        - "trace_id"
+        - "span_id"
+        - "request_id"
+        - "frame_id"
+        - "vehicle_id"
+        - "app_version"
+        - "git_sha"
+        - "build_id"
+      config_keys:
+        - "camera_fps"
+        - "pipeline_mode"
+        - "precision"
+
+    redaction:
+      enabled: true
+      patterns:
+        - name: "email"
+          regex: "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+        - name: "phone"
+          regex: "\\b\\+?[0-9][0-9\\- ]{7,}[0-9]\\b"
+        - name: "api_key_like"
+          regex: "(?i)\\b(api[_-]?key|token|secret|password)\\b\\s*[:=]\\s*[^\\s]+"
+
+    code_context:
+      enabled: false
+      # Only if you explicitly opt-in, restrict by allowlisted path patterns
+      allow_paths: []
+      deny_paths:
+        - "**/third_party/**"
+
+  llm:
+    enabled: false
+    mode: "off"                # off|on_demand|on_trigger|always
+    max_input_tokens: 3000
+    max_output_tokens: 600
+    cache_by_signature: true
+
+    # Choose exactly one provider block below
+
+    provider_openai_compatible:
+      enabled: false
+      base_url: "https://api.example.com/v1"
+      api_key_env: "OPENAI_API_KEY"
+      model: "gpt-4.1-mini"
+      timeout_ms: 8000
+
+    provider_local_http:
+      enabled: false
+      base_url: "http://127.0.0.1:11434"
+      endpoint: "/api/chat"
+      model: "llama3.1"
+      timeout_ms: 8000
+
+  integrations:
+    ci:
+      enabled: false
+      mode: "summarize_only"
+      output:
+        format: "markdown"
+        max_lines: 120

@@ -1,0 +1,7 @@
+Signal: SIGSEGV (11)
+Thread: 23144
+Stacktrace (symbolization disabled):
+  0: 0x0000000000412f10  post_process+0x1a0
+  1: 0x00000000003f9b2a  pipeline_run+0x5aa
+  2: 0x00000000003e1120  main+0x220
+  3: 0x00007f4c2c3a1d90  __libc_start_main+0xf0

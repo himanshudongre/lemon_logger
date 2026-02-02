@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lemon Logger Dashboard</title>
+    <style>
+        :root { --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --accent: #facc15; --danger: #ef4444; --success: #22c55e; --info: #3b82f6; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { border-bottom: 2px solid var(--accent); padding-bottom: 1rem; color: var(--accent); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .card { background: var(--card); border-radius: 12px; padding: 1.5rem; transition: transform 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+        .card:hover { transform: translateY(-5px); border: 1px solid var(--accent); }
+        .status-dot { height: 10px; width: 10px; background-color: #bbb; border-radius: 50%; display: inline-block; margin-right: 5px; }
+        .status-analyzed { background-color: var(--success); }
+        .status-new { background-color: var(--danger); }
+        .meta { font-size: 0.85rem; color: #94a3b8; margin-top: 0.5rem; }
+        .reason { font-weight: bold; margin: 1rem 0; font-size: 1.1rem; color: #fff; }
+        a { text-decoration: none; color: inherit; display: block; height: 100%; }
+        .empty { text-align: center; color: #64748b; margin-top: 4rem; }
+        .stats { display: flex; gap: 2rem; margin-bottom: 2rem; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; }
+        .stat-box { text-align: center; }
+        .stat-val { font-size: 2rem; font-weight: bold; color: var(--accent); }
+        .stat-lbl { font-size: 0.8rem; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍋 Lemon Logger Dashboard</h1>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-val">2</div>
+                <div class="stat-lbl">Total Incidents</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val">0</div>
+                <div class="stat-lbl">Analyzed</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val">2</div>
+                <div class="stat-lbl">Pending Analysis</div>
+            </div>
+        </div>
+
+        <div class="grid">
+            
+        <a href="#" onclick="alert('Please run llog-doctor to analyze this bundle first.'); return false;">
+            <div class="card">
+                <div><span class="status-dot status-new"></span> Pending Analysis</div>
+                <div class="reason">Signal 6 (Abort trap: 6)</div>
+                <div class="meta">ID: 20260202_193015</div>
+                <div class="meta">📅 2026-02-02 19:30:15</div>
+            </div>
+        </a>
+        
+        <a href="#" onclick="alert('Please run llog-doctor to analyze this bundle first.'); return false;">
+            <div class="card">
+                <div><span class="status-dot status-new"></span> Pending Analysis</div>
+                <div class="reason">uncaught_exception</div>
+                <div class="meta">ID: f4068ed2-178a-473c-99d5-6fa68c5091b0</div>
+                <div class="meta">📅 Unknown Date</div>
+            </div>
+        </a>
+        
+        </div>
+    </div>
+</body>
+</html>

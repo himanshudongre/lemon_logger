@@ -1,0 +1,32 @@
+#!/bin/bash
+
+# llog-doctor: The one-step diagnostic tool
+
+# Get directory of this script
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+PROJECT_ROOT="$DIR/.."
+BUNDLES_DIR="./llf_bundles" # Default, assumed we are running from build or project root
+
+# 1. Find the latest bundle
+if [ -d "build/llf_bundles" ]; then
+    BUNDLES_DIR="build/llf_bundles"
+fi
+
+if [ ! -d "$BUNDLES_DIR" ]; then
+    echo "❌ No bundles directory found at $BUNDLES_DIR"
+    echo "   Running from wrong directory? Try running from project root."
+    exit 1
+fi
+
+# Use ls -t to sort by time, take top 1
+LATEST_BUNDLE=$(ls -td "$BUNDLES_DIR"/*/ | head -1)
+
+if [ -z "$LATEST_BUNDLE" ]; then
+    echo "❌ No bundles found!"
+    exit 1
+fi
+
+echo "🔍 Found latest bundle: $LATEST_BUNDLE"
+
+# 2. Run Analyzer
+python3 "$DIR/python/llf_analyze.py" "$LATEST_BUNDLE"

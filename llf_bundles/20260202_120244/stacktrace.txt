@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/himanshudongre/Desktop/lemon_logger/tools/python/llf_traceback.py", line 64, in <module>
+    raise ValueError("This is a test exception for Lemon Logger")
+ValueError: This is a test exception for Lemon Logger

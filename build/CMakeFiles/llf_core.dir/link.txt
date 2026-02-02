@@ -1,0 +1,2 @@
+/usr/bin/ar qc libllf_core.a CMakeFiles/llf_core.dir/src/core/logger.cpp.o CMakeFiles/llf_core.dir/src/core/utils.cpp.o CMakeFiles/llf_core.dir/src/core/breadcrumbs.cpp.o CMakeFiles/llf_core.dir/src/core/llf_c.cpp.o CMakeFiles/llf_core.dir/src/crash/crash_handler_linux.cpp.o
+/usr/bin/ranlib libllf_core.a

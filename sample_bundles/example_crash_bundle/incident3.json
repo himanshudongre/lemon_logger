@@ -1,0 +1,81 @@
+{
+    "schema_version": "1.0.0",
+    "incident_id": "a3c1f7e9-0c62-4fbb-9c74-3a0d07b1c5f7",
+    "timestamp_utc": "2026-02-02T09:30:00Z",
+    "severity": "fatal",
+    "reason": "crash",
+    "summary_human": "Process crashed with SIGSEGV while dereferencing a null pointer in worker thread. Crash occurred after queue pop returned empty.",
+    "signature": {
+        "signature_id": "crash:stackhash:3a91c2d1:SIGSEGV:message_queue",
+        "kind": "crash",
+        "stack_hash": "3a91c2d1",
+        "error_code": "SIGSEGV",
+        "module": "message_queue",
+        "message_template_id": "null_deref_after_pop"
+    },
+    "symptoms": {
+        "top_log_lines": [
+            "W queue: Pop returned empty but consumer continued",
+            "F crash: SIGSEGV captured"
+        ],
+        "signals": [
+            "null_deref",
+            "threading"
+        ]
+    },
+    "context": {
+        "runtime": {
+            "pid": 14821,
+            "platform": "linux",
+            "arch": "x86_64"
+        },
+        "build": {
+            "app_name": "queue_demo",
+            "app_version": "0.0.1",
+            "git_sha": "c0ffee00",
+            "build_id": "local-20260202-0930",
+            "build_type": "relwithdebinfo",
+            "compiler": "gcc-12",
+            "target_os": "linux",
+            "target_arch": "x86_64"
+        }
+    },
+    "hypotheses": [
+        {
+            "title": "Consumer thread assumes Pop always returns a valid element",
+            "details": "Pop likely throws or returns empty; consumer dereferences without checking. Add explicit check or change API to StatusOr.",
+            "confidence": 0.78,
+            "evidence": [
+                "Pop returned empty",
+                "SIGSEGV in consumer"
+            ]
+        }
+    ],
+    "next_actions": [
+        "Make queue pop API return StatusOr<T> and require callers to handle empty",
+        "Add unit test for empty queue pop in multithreaded scenario",
+        "Enable symbolization to map addresses to exact source line"
+    ],
+    "artifacts": {
+        "bundle_format": "dir",
+        "bundle_path": "./sample_bundles/cpp_segfault_bundle",
+        "files": [
+            {
+                "name": "incident.json",
+                "size_bytes": 1700
+            },
+            {
+                "name": "env.json",
+                "size_bytes": 450
+            },
+            {
+                "name": "breadcrumbs.jsonl",
+                "size_bytes": 700
+            },
+            {
+                "name": "stacktrace.txt",
+                "size_bytes": 600
+            }
+        ]
+    }
+}

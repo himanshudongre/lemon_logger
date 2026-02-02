@@ -1,0 +1,8 @@
+0   crash_demo                          0x000000010054bd84 _ZN3llf5crash13SignalHandlerEi + 212
+1   libsystem_platform.dylib            0x00000001815fb744 _sigtramp + 56
+2   libsystem_pthread.dylib             0x00000001815f1888 pthread_kill + 296
+3   libsystem_c.dylib                   0x00000001814f6850 abort + 124
+4   crash_demo                          0x000000010054c134 _ZN3llf5crash13SignalHandlerEi + 1156
+5   libsystem_platform.dylib            0x00000001815fb744 _sigtramp + 56
+6   crash_demo                          0x0000000100539234 main + 836
+7   dyld                                0x0000000181229d54 start + 7184

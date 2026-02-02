@@ -1,0 +1,140 @@
+{
+    "schema_version": "1.0.0",
+    "incident_id": "b7f1d2c1-9d6f-4a43-9d2a-2d5c1c9f7e55",
+    "timestamp_utc": "2026-02-02T08:30:00Z",
+    "severity": "fatal",
+    "reason": "crash",
+    "summary_human": "Process crashed with SIGSEGV in module action_anticipation during post_process. Likely null pointer dereference.",
+    "signature": {
+        "signature_id": "crash:stackhash:8f2baf9c:SIGSEGV:action_anticipation",
+        "kind": "crash",
+        "stack_hash": "8f2baf9c",
+        "error_code": "SIGSEGV",
+        "module": "action_anticipation",
+        "message_template_id": "post_process:frame_access"
+    },
+    "symptoms": {
+        "top_log_lines": [
+            "E post_process: invalid bbox size (w=0 h=0) frame_id=1842",
+            "W pre_process: received empty tensor for frame_id=1842",
+            "F crash: SIGSEGV captured, writing bundle"
+        ],
+        "counters": {
+            "latency_ms": 312.4,
+            "rss_mb": 1450,
+            "fps": 8.2
+        },
+        "signals": [
+            "latency_spike"
+        ]
+    },
+    "context": {
+        "runtime": {
+            "pid": 23144,
+            "tid": 23144,
+            "hostname": "rig-07",
+            "platform": "linux",
+            "arch": "x86_64"
+        },
+        "build": {
+            "app_name": "demo_app",
+            "app_version": "0.1.0",
+            "git_sha": "a1b2c3d4",
+            "build_id": "demo_app-20260202-0830",
+            "build_type": "relwithdebinfo",
+            "compiler": "clang-17",
+            "target_os": "linux",
+            "target_arch": "x86_64"
+        },
+        "config": {
+            "pipeline_mode": "realtime",
+            "precision": "fp16",
+            "camera_fps": 30
+        },
+        "ml": {
+            "model_name": "occupant_detector",
+            "model_hash": "sha256:2c9d...f0a1",
+            "engine_hash": "sha256:9a1b...3c2d",
+            "precision": "fp16",
+            "device": "gpu"
+        }
+    },
+    "repro_steps": [
+        "Run demo_app with pipeline_mode=realtime and precision=fp16",
+        "Feed sequence containing empty bbox output at frame_id around 1842",
+        "Observe post_process accessing bbox fields without validation"
+    ],
+    "hypotheses": [
+        {
+            "title": "Null pointer dereference due to missing validation in post_process",
+            "details": "post_process likely assumes bbox pointer is valid, but upstream produced empty tensor leading to null or invalid access.",
+            "confidence": 0.72,
+            "evidence": [
+                "W pre_process: received empty tensor",
+                "E post_process: invalid bbox size"
+            ]
+        }
+    ],
+    "next_actions": [
+        "Add validation for empty tensor and bbox pointer before dereference in post_process",
+        "Add unit test for empty tensor input and bbox size zero",
+        "Enable symbolization to confirm exact line number for SIGSEGV"
+    ],
+    "likely_owners": [
+        {
+            "team": "perception-runtime",
+            "owner": "module_owner_map:action_anticipation",
+            "confidence": 0.7
+        }
+    ],
+    "suggested_fix": {
+        "summary": "Guard against empty outputs and null pointers in post_process, return error and emit structured event.",
+        "notes": "Prefer early return with LOG_EVENT('post_process_invalid_input', ...). Add regression test for frame_id with empty tensor.",
+        "risk_level": "low",
+        "touched_areas": [
+            "src/post_process.cpp",
+            "tests/test_post_process.cpp"
+        ]
+    },
+    "llm": {
+        "enabled": false,
+        "mode": "off",
+        "redaction_applied": true
+    },
+    "artifacts": {
+        "bundle_format": "dir",
+        "bundle_path": "./sample_bundles/example_crash_bundle",
+        "files": [
+            {
+                "name": "incident.json",
+                "size_bytes": 2200
+            },
+            {
+                "name": "env.json",
+                "size_bytes": 600
+            },
+            {
+                "name": "breadcrumbs.jsonl",
+                "size_bytes": 900
+            },
+            {
+                "name": "recent_logs.jsonl",
+                "size_bytes": 1200
+            },
+            {
+                "name": "stacktrace.txt",
+                "size_bytes": 800
+            }
+        ]
+    },
+    "links": [
+        {
+            "kind": "runbook",
+            "value": "docs/runbooks/post_process_validation.md"
+        },
+        {
+            "kind": "similar_signature",
+            "value": "crash:stackhash:8f2baf9c:SIGSEGV:action_anticipation"
+        }
+    ]
+}

@@ -1,0 +1,3 @@
+{"cat":"lifecycle","level":"INFO","msg":"GAME_START","tid":9378652811618616540,"ts":1770043836306}
+{"cat":"log","level":"INFO","msg":"🐍 Snake Game Started","tid":3259748010058282050,"ts":1770043836306}
+{"cat":"log","level":"FATAL","msg":"Auto-crash triggered!","tid":3259748010058282050,"ts":1770043851910}

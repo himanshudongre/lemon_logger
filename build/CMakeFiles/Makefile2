@@ -66,6 +66,7 @@ CMAKE_BINARY_DIR = /Users/himanshudongre/Desktop/lemon_logger/build
 all: CMakeFiles/llf_core.dir/all
 all: _deps/json-build/all
 all: examples/all
+all: apps/all
 all: tools/cli/all
 all: tests/all
 .PHONY : all
@@ -74,6 +75,7 @@ all: tests/all
 codegen: CMakeFiles/llf_core.dir/codegen
 codegen: _deps/json-build/codegen
 codegen: examples/codegen
+codegen: apps/codegen
 codegen: tools/cli/codegen
 codegen: tests/codegen
 .PHONY : codegen
@@ -81,6 +83,7 @@ codegen: tests/codegen
 # The main recursive "preinstall" target.
 preinstall: _deps/json-build/preinstall
 preinstall: examples/preinstall
+preinstall: apps/preinstall
 preinstall: tools/cli/preinstall
 preinstall: tests/preinstall
 .PHONY : preinstall
@@ -89,6 +92,7 @@ preinstall: tests/preinstall
 clean: CMakeFiles/llf_core.dir/clean
 clean: _deps/json-build/clean
 clean: examples/clean
+clean: apps/clean
 clean: tools/cli/clean
 clean: tests/clean
 .PHONY : clean
@@ -113,20 +117,43 @@ _deps/json-build/clean:
 .PHONY : _deps/json-build/clean
 
 #=============================================================================
+# Directory level rules for directory apps
+
+# Recursive "all" directory target.
+apps/all: apps/CMakeFiles/llog-server.dir/all
+.PHONY : apps/all
+
+# Recursive "codegen" directory target.
+apps/codegen: apps/CMakeFiles/llog-server.dir/codegen
+.PHONY : apps/codegen
+
+# Recursive "preinstall" directory target.
+apps/preinstall:
+.PHONY : apps/preinstall
+
+# Recursive "clean" directory target.
+apps/clean: apps/CMakeFiles/llog-server.dir/clean
+.PHONY : apps/clean
+
+#=============================================================================
 # Directory level rules for directory examples
 
 # Recursive "all" directory target.
 examples/all: examples/CMakeFiles/hello_logging.dir/all
 examples/all: examples/CMakeFiles/breadcrumbs_demo.dir/all
 examples/all: examples/CMakeFiles/crash_demo.dir/all
-examples/all: examples/CMakeFiles/snake_game.dir/all
+examples/all: examples/CMakeFiles/rotation_demo.dir/all
+examples/all: examples/CMakeFiles/network_demo.dir/all
+examples/all: examples/CMakeFiles/llm_demo.dir/all
 .PHONY : examples/all
 
 # Recursive "codegen" directory target.
 examples/codegen: examples/CMakeFiles/hello_logging.dir/codegen
 examples/codegen: examples/CMakeFiles/breadcrumbs_demo.dir/codegen
 examples/codegen: examples/CMakeFiles/crash_demo.dir/codegen
-examples/codegen: examples/CMakeFiles/snake_game.dir/codegen
+examples/codegen: examples/CMakeFiles/rotation_demo.dir/codegen
+examples/codegen: examples/CMakeFiles/network_demo.dir/codegen
+examples/codegen: examples/CMakeFiles/llm_demo.dir/codegen
 .PHONY : examples/codegen
 
 # Recursive "preinstall" directory target.
@@ -137,7 +164,9 @@ examples/preinstall:
 examples/clean: examples/CMakeFiles/hello_logging.dir/clean
 examples/clean: examples/CMakeFiles/breadcrumbs_demo.dir/clean
 examples/clean: examples/CMakeFiles/crash_demo.dir/clean
-examples/clean: examples/CMakeFiles/snake_game.dir/clean
+examples/clean: examples/CMakeFiles/rotation_demo.dir/clean
+examples/clean: examples/CMakeFiles/network_demo.dir/clean
+examples/clean: examples/CMakeFiles/llm_demo.dir/clean
 .PHONY : examples/clean
 
 #=============================================================================
@@ -307,36 +336,132 @@ examples/CMakeFiles/crash_demo.dir/clean:
 .PHONY : examples/CMakeFiles/crash_demo.dir/clean
 
 #=============================================================================
-# Target rules for target examples/CMakeFiles/snake_game.dir
+# Target rules for target examples/CMakeFiles/rotation_demo.dir
 
 # All Build rule for target.
-examples/CMakeFiles/snake_game.dir/all: CMakeFiles/llf_core.dir/all
-	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/snake_game.dir/build.make examples/CMakeFiles/snake_game.dir/depend
-	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/snake_game.dir/build.make examples/CMakeFiles/snake_game.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=15,16 "Built target snake_game"
-.PHONY : examples/CMakeFiles/snake_game.dir/all
+examples/CMakeFiles/rotation_demo.dir/all: CMakeFiles/llf_core.dir/all
+	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/rotation_demo.dir/build.make examples/CMakeFiles/rotation_demo.dir/depend
+	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/rotation_demo.dir/build.make examples/CMakeFiles/rotation_demo.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=21,22 "Built target rotation_demo"
+.PHONY : examples/CMakeFiles/rotation_demo.dir/all
 
 # Build rule for subdir invocation for target.
-examples/CMakeFiles/snake_game.dir/rule: cmake_check_build_system
+examples/CMakeFiles/rotation_demo.dir/rule: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles 8
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 examples/CMakeFiles/snake_game.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 examples/CMakeFiles/rotation_demo.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles 0
-.PHONY : examples/CMakeFiles/snake_game.dir/rule
+.PHONY : examples/CMakeFiles/rotation_demo.dir/rule
 
 # Convenience name for target.
-snake_game: examples/CMakeFiles/snake_game.dir/rule
-.PHONY : snake_game
+rotation_demo: examples/CMakeFiles/rotation_demo.dir/rule
+.PHONY : rotation_demo
 
 # codegen rule for target.
-examples/CMakeFiles/snake_game.dir/codegen:
-	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/snake_game.dir/build.make examples/CMakeFiles/snake_game.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=15,16 "Finished codegen for target snake_game"
-.PHONY : examples/CMakeFiles/snake_game.dir/codegen
+examples/CMakeFiles/rotation_demo.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/rotation_demo.dir/build.make examples/CMakeFiles/rotation_demo.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=21,22 "Finished codegen for target rotation_demo"
+.PHONY : examples/CMakeFiles/rotation_demo.dir/codegen
 
 # clean rule for target.
-examples/CMakeFiles/snake_game.dir/clean:
-	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/snake_game.dir/build.make examples/CMakeFiles/snake_game.dir/clean
-.PHONY : examples/CMakeFiles/snake_game.dir/clean
+examples/CMakeFiles/rotation_demo.dir/clean:
+	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/rotation_demo.dir/build.make examples/CMakeFiles/rotation_demo.dir/clean
+.PHONY : examples/CMakeFiles/rotation_demo.dir/clean
+
+#=============================================================================
+# Target rules for target examples/CMakeFiles/network_demo.dir
+
+# All Build rule for target.
+examples/CMakeFiles/network_demo.dir/all: CMakeFiles/llf_core.dir/all
+	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/network_demo.dir/build.make examples/CMakeFiles/network_demo.dir/depend
+	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/network_demo.dir/build.make examples/CMakeFiles/network_demo.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=19,20 "Built target network_demo"
+.PHONY : examples/CMakeFiles/network_demo.dir/all
+
+# Build rule for subdir invocation for target.
+examples/CMakeFiles/network_demo.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles 8
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 examples/CMakeFiles/network_demo.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles 0
+.PHONY : examples/CMakeFiles/network_demo.dir/rule
+
+# Convenience name for target.
+network_demo: examples/CMakeFiles/network_demo.dir/rule
+.PHONY : network_demo
+
+# codegen rule for target.
+examples/CMakeFiles/network_demo.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/network_demo.dir/build.make examples/CMakeFiles/network_demo.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=19,20 "Finished codegen for target network_demo"
+.PHONY : examples/CMakeFiles/network_demo.dir/codegen
+
+# clean rule for target.
+examples/CMakeFiles/network_demo.dir/clean:
+	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/network_demo.dir/build.make examples/CMakeFiles/network_demo.dir/clean
+.PHONY : examples/CMakeFiles/network_demo.dir/clean
+
+#=============================================================================
+# Target rules for target examples/CMakeFiles/llm_demo.dir
+
+# All Build rule for target.
+examples/CMakeFiles/llm_demo.dir/all: CMakeFiles/llf_core.dir/all
+	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/llm_demo.dir/build.make examples/CMakeFiles/llm_demo.dir/depend
+	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/llm_demo.dir/build.make examples/CMakeFiles/llm_demo.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=13,14 "Built target llm_demo"
+.PHONY : examples/CMakeFiles/llm_demo.dir/all
+
+# Build rule for subdir invocation for target.
+examples/CMakeFiles/llm_demo.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles 8
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 examples/CMakeFiles/llm_demo.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles 0
+.PHONY : examples/CMakeFiles/llm_demo.dir/rule
+
+# Convenience name for target.
+llm_demo: examples/CMakeFiles/llm_demo.dir/rule
+.PHONY : llm_demo
+
+# codegen rule for target.
+examples/CMakeFiles/llm_demo.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/llm_demo.dir/build.make examples/CMakeFiles/llm_demo.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=13,14 "Finished codegen for target llm_demo"
+.PHONY : examples/CMakeFiles/llm_demo.dir/codegen
+
+# clean rule for target.
+examples/CMakeFiles/llm_demo.dir/clean:
+	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/llm_demo.dir/build.make examples/CMakeFiles/llm_demo.dir/clean
+.PHONY : examples/CMakeFiles/llm_demo.dir/clean
+
+#=============================================================================
+# Target rules for target apps/CMakeFiles/llog-server.dir
+
+# All Build rule for target.
+apps/CMakeFiles/llog-server.dir/all:
+	$(MAKE) $(MAKESILENT) -f apps/CMakeFiles/llog-server.dir/build.make apps/CMakeFiles/llog-server.dir/depend
+	$(MAKE) $(MAKESILENT) -f apps/CMakeFiles/llog-server.dir/build.make apps/CMakeFiles/llog-server.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=17,18 "Built target llog-server"
+.PHONY : apps/CMakeFiles/llog-server.dir/all
+
+# Build rule for subdir invocation for target.
+apps/CMakeFiles/llog-server.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/CMakeFiles/llog-server.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles 0
+.PHONY : apps/CMakeFiles/llog-server.dir/rule
+
+# Convenience name for target.
+llog-server: apps/CMakeFiles/llog-server.dir/rule
+.PHONY : llog-server
+
+# codegen rule for target.
+apps/CMakeFiles/llog-server.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f apps/CMakeFiles/llog-server.dir/build.make apps/CMakeFiles/llog-server.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=17,18 "Finished codegen for target llog-server"
+.PHONY : apps/CMakeFiles/llog-server.dir/codegen
+
+# clean rule for target.
+apps/CMakeFiles/llog-server.dir/clean:
+	$(MAKE) $(MAKESILENT) -f apps/CMakeFiles/llog-server.dir/build.make apps/CMakeFiles/llog-server.dir/clean
+.PHONY : apps/CMakeFiles/llog-server.dir/clean
 
 #=============================================================================
 # Target rules for target tools/cli/CMakeFiles/llog.dir
@@ -345,7 +470,7 @@ examples/CMakeFiles/snake_game.dir/clean:
 tools/cli/CMakeFiles/llog.dir/all: CMakeFiles/llf_core.dir/all
 	$(MAKE) $(MAKESILENT) -f tools/cli/CMakeFiles/llog.dir/build.make tools/cli/CMakeFiles/llog.dir/depend
 	$(MAKE) $(MAKESILENT) -f tools/cli/CMakeFiles/llog.dir/build.make tools/cli/CMakeFiles/llog.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=13,14 "Built target llog"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=15,16 "Built target llog"
 .PHONY : tools/cli/CMakeFiles/llog.dir/all
 
 # Build rule for subdir invocation for target.
@@ -362,7 +487,7 @@ llog: tools/cli/CMakeFiles/llog.dir/rule
 # codegen rule for target.
 tools/cli/CMakeFiles/llog.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f tools/cli/CMakeFiles/llog.dir/build.make tools/cli/CMakeFiles/llog.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=13,14 "Finished codegen for target llog"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=15,16 "Finished codegen for target llog"
 .PHONY : tools/cli/CMakeFiles/llog.dir/codegen
 
 # clean rule for target.

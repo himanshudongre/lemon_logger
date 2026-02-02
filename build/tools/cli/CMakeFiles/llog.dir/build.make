@@ -96,6 +96,7 @@ llog_EXTERNAL_OBJECTS =
 tools/cli/llog: tools/cli/CMakeFiles/llog.dir/llog_main.cpp.o
 tools/cli/llog: tools/cli/CMakeFiles/llog.dir/build.make
 tools/cli/llog: libllf_core.a
+tools/cli/llog: /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/libcurl.tbd
 tools/cli/llog: tools/cli/CMakeFiles/llog.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable llog"
 	cd /Users/himanshudongre/Desktop/lemon_logger/build/tools/cli && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/llog.dir/link.txt --verbose=$(VERBOSE)

@@ -2668,6 +2668,7 @@ CMakeFiles/llf_core.dir/src/core/logger.cpp.o: /Users/himanshudongre/Desktop/lem
   _deps/json-src/include/nlohmann/thirdparty/hedley/hedley_undef.hpp \
   /Users/himanshudongre/Desktop/lemon_logger/include/llf/breadcrumbs.hpp \
   /Users/himanshudongre/Desktop/lemon_logger/include/llf/logging.hpp \
+  /Users/himanshudongre/Desktop/lemon_logger/include/llf/sinks.hpp \
   /Users/himanshudongre/Desktop/lemon_logger/src/core/sinks.hpp
 
 CMakeFiles/llf_core.dir/src/core/utils.cpp.o: /Users/himanshudongre/Desktop/lemon_logger/src/core/utils.cpp \
@@ -5357,6 +5358,8 @@ _deps/json-src/include/nlohmann/detail/input/parser.hpp:
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__math/traits.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/errno.h:
+
+/Users/himanshudongre/Desktop/lemon_logger/include/llf/sinks.hpp:
 
 _deps/json-src/include/nlohmann/detail/meta/void_t.hpp:
 

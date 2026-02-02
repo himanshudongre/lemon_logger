@@ -169,18 +169,46 @@ crash_demo/fast:
 .PHONY : crash_demo/fast
 
 # Convenience name for target.
-examples/CMakeFiles/snake_game.dir/rule:
-	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 examples/CMakeFiles/snake_game.dir/rule
-.PHONY : examples/CMakeFiles/snake_game.dir/rule
+examples/CMakeFiles/rotation_demo.dir/rule:
+	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 examples/CMakeFiles/rotation_demo.dir/rule
+.PHONY : examples/CMakeFiles/rotation_demo.dir/rule
 
 # Convenience name for target.
-snake_game: examples/CMakeFiles/snake_game.dir/rule
-.PHONY : snake_game
+rotation_demo: examples/CMakeFiles/rotation_demo.dir/rule
+.PHONY : rotation_demo
 
 # fast build rule for target.
-snake_game/fast:
-	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/snake_game.dir/build.make examples/CMakeFiles/snake_game.dir/build
-.PHONY : snake_game/fast
+rotation_demo/fast:
+	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/rotation_demo.dir/build.make examples/CMakeFiles/rotation_demo.dir/build
+.PHONY : rotation_demo/fast
+
+# Convenience name for target.
+examples/CMakeFiles/network_demo.dir/rule:
+	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 examples/CMakeFiles/network_demo.dir/rule
+.PHONY : examples/CMakeFiles/network_demo.dir/rule
+
+# Convenience name for target.
+network_demo: examples/CMakeFiles/network_demo.dir/rule
+.PHONY : network_demo
+
+# fast build rule for target.
+network_demo/fast:
+	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/network_demo.dir/build.make examples/CMakeFiles/network_demo.dir/build
+.PHONY : network_demo/fast
+
+# Convenience name for target.
+examples/CMakeFiles/llm_demo.dir/rule:
+	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 examples/CMakeFiles/llm_demo.dir/rule
+.PHONY : examples/CMakeFiles/llm_demo.dir/rule
+
+# Convenience name for target.
+llm_demo: examples/CMakeFiles/llm_demo.dir/rule
+.PHONY : llm_demo
+
+# fast build rule for target.
+llm_demo/fast:
+	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/llm_demo.dir/build.make examples/CMakeFiles/llm_demo.dir/build
+.PHONY : llm_demo/fast
 
 breadcrumbs_demo.o: breadcrumbs_demo.cpp.o
 .PHONY : breadcrumbs_demo.o
@@ -254,29 +282,77 @@ hello_logging.cpp.s:
 	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/hello_logging.dir/build.make examples/CMakeFiles/hello_logging.dir/hello_logging.cpp.s
 .PHONY : hello_logging.cpp.s
 
-snake-game/SnakeGame/main.o: snake-game/SnakeGame/main.cpp.o
-.PHONY : snake-game/SnakeGame/main.o
+llm_demo.o: llm_demo.cpp.o
+.PHONY : llm_demo.o
 
 # target to build an object file
-snake-game/SnakeGame/main.cpp.o:
-	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/snake_game.dir/build.make examples/CMakeFiles/snake_game.dir/snake-game/SnakeGame/main.cpp.o
-.PHONY : snake-game/SnakeGame/main.cpp.o
+llm_demo.cpp.o:
+	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/llm_demo.dir/build.make examples/CMakeFiles/llm_demo.dir/llm_demo.cpp.o
+.PHONY : llm_demo.cpp.o
 
-snake-game/SnakeGame/main.i: snake-game/SnakeGame/main.cpp.i
-.PHONY : snake-game/SnakeGame/main.i
+llm_demo.i: llm_demo.cpp.i
+.PHONY : llm_demo.i
 
 # target to preprocess a source file
-snake-game/SnakeGame/main.cpp.i:
-	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/snake_game.dir/build.make examples/CMakeFiles/snake_game.dir/snake-game/SnakeGame/main.cpp.i
-.PHONY : snake-game/SnakeGame/main.cpp.i
+llm_demo.cpp.i:
+	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/llm_demo.dir/build.make examples/CMakeFiles/llm_demo.dir/llm_demo.cpp.i
+.PHONY : llm_demo.cpp.i
 
-snake-game/SnakeGame/main.s: snake-game/SnakeGame/main.cpp.s
-.PHONY : snake-game/SnakeGame/main.s
+llm_demo.s: llm_demo.cpp.s
+.PHONY : llm_demo.s
 
 # target to generate assembly for a file
-snake-game/SnakeGame/main.cpp.s:
-	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/snake_game.dir/build.make examples/CMakeFiles/snake_game.dir/snake-game/SnakeGame/main.cpp.s
-.PHONY : snake-game/SnakeGame/main.cpp.s
+llm_demo.cpp.s:
+	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/llm_demo.dir/build.make examples/CMakeFiles/llm_demo.dir/llm_demo.cpp.s
+.PHONY : llm_demo.cpp.s
+
+network_demo.o: network_demo.cpp.o
+.PHONY : network_demo.o
+
+# target to build an object file
+network_demo.cpp.o:
+	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/network_demo.dir/build.make examples/CMakeFiles/network_demo.dir/network_demo.cpp.o
+.PHONY : network_demo.cpp.o
+
+network_demo.i: network_demo.cpp.i
+.PHONY : network_demo.i
+
+# target to preprocess a source file
+network_demo.cpp.i:
+	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/network_demo.dir/build.make examples/CMakeFiles/network_demo.dir/network_demo.cpp.i
+.PHONY : network_demo.cpp.i
+
+network_demo.s: network_demo.cpp.s
+.PHONY : network_demo.s
+
+# target to generate assembly for a file
+network_demo.cpp.s:
+	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/network_demo.dir/build.make examples/CMakeFiles/network_demo.dir/network_demo.cpp.s
+.PHONY : network_demo.cpp.s
+
+rotation_demo.o: rotation_demo.cpp.o
+.PHONY : rotation_demo.o
+
+# target to build an object file
+rotation_demo.cpp.o:
+	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/rotation_demo.dir/build.make examples/CMakeFiles/rotation_demo.dir/rotation_demo.cpp.o
+.PHONY : rotation_demo.cpp.o
+
+rotation_demo.i: rotation_demo.cpp.i
+.PHONY : rotation_demo.i
+
+# target to preprocess a source file
+rotation_demo.cpp.i:
+	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/rotation_demo.dir/build.make examples/CMakeFiles/rotation_demo.dir/rotation_demo.cpp.i
+.PHONY : rotation_demo.cpp.i
+
+rotation_demo.s: rotation_demo.cpp.s
+.PHONY : rotation_demo.s
+
+# target to generate assembly for a file
+rotation_demo.cpp.s:
+	cd /Users/himanshudongre/Desktop/lemon_logger/build && $(MAKE) $(MAKESILENT) -f examples/CMakeFiles/rotation_demo.dir/build.make examples/CMakeFiles/rotation_demo.dir/rotation_demo.cpp.s
+.PHONY : rotation_demo.cpp.s
 
 # Help Target
 help:
@@ -290,7 +366,9 @@ help:
 	@echo "... breadcrumbs_demo"
 	@echo "... crash_demo"
 	@echo "... hello_logging"
-	@echo "... snake_game"
+	@echo "... llm_demo"
+	@echo "... network_demo"
+	@echo "... rotation_demo"
 	@echo "... breadcrumbs_demo.o"
 	@echo "... breadcrumbs_demo.i"
 	@echo "... breadcrumbs_demo.s"
@@ -300,9 +378,15 @@ help:
 	@echo "... hello_logging.o"
 	@echo "... hello_logging.i"
 	@echo "... hello_logging.s"
-	@echo "... snake-game/SnakeGame/main.o"
-	@echo "... snake-game/SnakeGame/main.i"
-	@echo "... snake-game/SnakeGame/main.s"
+	@echo "... llm_demo.o"
+	@echo "... llm_demo.i"
+	@echo "... llm_demo.s"
+	@echo "... network_demo.o"
+	@echo "... network_demo.i"
+	@echo "... network_demo.s"
+	@echo "... rotation_demo.o"
+	@echo "... rotation_demo.i"
+	@echo "... rotation_demo.s"
 .PHONY : help
 
 

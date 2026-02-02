@@ -1,0 +1,10 @@
+{
+    "id": "inc-123",
+    "description": "Database connection failed",
+    "severity": "ERROR",
+    "component": "Database",
+    "stacktrace": [
+        "connect()",
+        "main()"
+    ]
+}

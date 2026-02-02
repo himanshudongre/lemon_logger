@@ -96,6 +96,7 @@ hello_logging_EXTERNAL_OBJECTS =
 examples/hello_logging: examples/CMakeFiles/hello_logging.dir/hello_logging.cpp.o
 examples/hello_logging: examples/CMakeFiles/hello_logging.dir/build.make
 examples/hello_logging: libllf_core.a
+examples/hello_logging: /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/libcurl.tbd
 examples/hello_logging: examples/CMakeFiles/hello_logging.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable hello_logging"
 	cd /Users/himanshudongre/Desktop/lemon_logger/build/examples && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/hello_logging.dir/link.txt --verbose=$(VERBOSE)

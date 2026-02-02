@@ -179,17 +179,56 @@ crash_demo/fast:
 .PHONY : crash_demo/fast
 
 #=============================================================================
-# Target rules for targets named snake_game
+# Target rules for targets named rotation_demo
 
 # Build rule for target.
-snake_game: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 snake_game
-.PHONY : snake_game
+rotation_demo: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 rotation_demo
+.PHONY : rotation_demo
 
 # fast build rule for target.
-snake_game/fast:
-	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/snake_game.dir/build.make examples/CMakeFiles/snake_game.dir/build
-.PHONY : snake_game/fast
+rotation_demo/fast:
+	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/rotation_demo.dir/build.make examples/CMakeFiles/rotation_demo.dir/build
+.PHONY : rotation_demo/fast
+
+#=============================================================================
+# Target rules for targets named network_demo
+
+# Build rule for target.
+network_demo: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 network_demo
+.PHONY : network_demo
+
+# fast build rule for target.
+network_demo/fast:
+	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/network_demo.dir/build.make examples/CMakeFiles/network_demo.dir/build
+.PHONY : network_demo/fast
+
+#=============================================================================
+# Target rules for targets named llm_demo
+
+# Build rule for target.
+llm_demo: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 llm_demo
+.PHONY : llm_demo
+
+# fast build rule for target.
+llm_demo/fast:
+	$(MAKE) $(MAKESILENT) -f examples/CMakeFiles/llm_demo.dir/build.make examples/CMakeFiles/llm_demo.dir/build
+.PHONY : llm_demo/fast
+
+#=============================================================================
+# Target rules for targets named llog-server
+
+# Build rule for target.
+llog-server: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 llog-server
+.PHONY : llog-server
+
+# fast build rule for target.
+llog-server/fast:
+	$(MAKE) $(MAKESILENT) -f apps/CMakeFiles/llog-server.dir/build.make apps/CMakeFiles/llog-server.dir/build
+.PHONY : llog-server/fast
 
 #=============================================================================
 # Target rules for targets named llog
@@ -337,8 +376,11 @@ help:
 	@echo "... crash_demo"
 	@echo "... hello_logging"
 	@echo "... llf_core"
+	@echo "... llm_demo"
 	@echo "... llog"
-	@echo "... snake_game"
+	@echo "... llog-server"
+	@echo "... network_demo"
+	@echo "... rotation_demo"
 	@echo "... src/core/breadcrumbs.o"
 	@echo "... src/core/breadcrumbs.i"
 	@echo "... src/core/breadcrumbs.s"

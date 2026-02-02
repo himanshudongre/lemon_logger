@@ -1,4 +1,4 @@
-#include "../src/crash/crash_handler.hpp" // Internal include for demo or exposing public API
+#include "llf/crash_handler.hpp"
 #include "llf/llf.hpp"
 #include "llf/logging.hpp"
 #include <chrono>

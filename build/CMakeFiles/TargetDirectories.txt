@@ -8,10 +8,16 @@
 /Users/himanshudongre/Desktop/lemon_logger/build/examples/CMakeFiles/hello_logging.dir
 /Users/himanshudongre/Desktop/lemon_logger/build/examples/CMakeFiles/breadcrumbs_demo.dir
 /Users/himanshudongre/Desktop/lemon_logger/build/examples/CMakeFiles/crash_demo.dir
-/Users/himanshudongre/Desktop/lemon_logger/build/examples/CMakeFiles/snake_game.dir
+/Users/himanshudongre/Desktop/lemon_logger/build/examples/CMakeFiles/rotation_demo.dir
+/Users/himanshudongre/Desktop/lemon_logger/build/examples/CMakeFiles/network_demo.dir
+/Users/himanshudongre/Desktop/lemon_logger/build/examples/CMakeFiles/llm_demo.dir
 /Users/himanshudongre/Desktop/lemon_logger/build/examples/CMakeFiles/test.dir
 /Users/himanshudongre/Desktop/lemon_logger/build/examples/CMakeFiles/edit_cache.dir
 /Users/himanshudongre/Desktop/lemon_logger/build/examples/CMakeFiles/rebuild_cache.dir
+/Users/himanshudongre/Desktop/lemon_logger/build/apps/CMakeFiles/llog-server.dir
+/Users/himanshudongre/Desktop/lemon_logger/build/apps/CMakeFiles/test.dir
+/Users/himanshudongre/Desktop/lemon_logger/build/apps/CMakeFiles/edit_cache.dir
+/Users/himanshudongre/Desktop/lemon_logger/build/apps/CMakeFiles/rebuild_cache.dir
 /Users/himanshudongre/Desktop/lemon_logger/build/tools/cli/CMakeFiles/llog.dir
 /Users/himanshudongre/Desktop/lemon_logger/build/tools/cli/CMakeFiles/test.dir
 /Users/himanshudongre/Desktop/lemon_logger/build/tools/cli/CMakeFiles/edit_cache.dir

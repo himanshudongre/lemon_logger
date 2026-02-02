@@ -8,6 +8,7 @@ set(CMAKE_DEPENDS_GENERATOR "Unix Makefiles")
 set(CMAKE_MAKEFILE_DEPENDS
   "CMakeCache.txt"
   "/Users/himanshudongre/Desktop/lemon_logger/CMakeLists.txt"
+  "/Users/himanshudongre/Desktop/lemon_logger/apps/CMakeLists.txt"
   "CMakeFiles/4.2.3/CMakeCXXCompiler.cmake"
   "CMakeFiles/4.2.3/CMakeSystem.cmake"
   "_deps/json-src/CMakeLists.txt"
@@ -36,8 +37,10 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/opt/homebrew/share/cmake/Modules/ExternalProject/shared_internal_commands.cmake"
   "/opt/homebrew/share/cmake/Modules/FetchContent.cmake"
   "/opt/homebrew/share/cmake/Modules/FetchContent/CMakeLists.cmake.in"
+  "/opt/homebrew/share/cmake/Modules/FindCURL.cmake"
   "/opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake"
   "/opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake"
+  "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake"
   "/opt/homebrew/share/cmake/Modules/FindThreads.cmake"
   "/opt/homebrew/share/cmake/Modules/GNUInstallDirs.cmake"
   "/opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake"
@@ -53,6 +56,7 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake"
   "/opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake"
   "/opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake"
+  "/opt/homebrew/share/cmake/Modules/SelectLibraryConfigurations.cmake"
   "/opt/homebrew/share/cmake/Modules/WriteBasicConfigVersionFile.cmake"
   )
 
@@ -71,6 +75,7 @@ set(CMAKE_MAKEFILE_PRODUCTS
   "_deps/json-build/nlohmann_jsonConfig.cmake"
   "_deps/json-build/CMakeFiles/CMakeDirectoryInformation.cmake"
   "examples/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "apps/CMakeFiles/CMakeDirectoryInformation.cmake"
   "tools/cli/CMakeFiles/CMakeDirectoryInformation.cmake"
   "tests/CMakeFiles/CMakeDirectoryInformation.cmake"
   )
@@ -81,6 +86,9 @@ set(CMAKE_DEPEND_INFO_FILES
   "examples/CMakeFiles/hello_logging.dir/DependInfo.cmake"
   "examples/CMakeFiles/breadcrumbs_demo.dir/DependInfo.cmake"
   "examples/CMakeFiles/crash_demo.dir/DependInfo.cmake"
-  "examples/CMakeFiles/snake_game.dir/DependInfo.cmake"
+  "examples/CMakeFiles/rotation_demo.dir/DependInfo.cmake"
+  "examples/CMakeFiles/network_demo.dir/DependInfo.cmake"
+  "examples/CMakeFiles/llm_demo.dir/DependInfo.cmake"
+  "apps/CMakeFiles/llog-server.dir/DependInfo.cmake"
   "tools/cli/CMakeFiles/llog.dir/DependInfo.cmake"
   )

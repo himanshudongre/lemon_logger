@@ -30,7 +30,9 @@ add_library(llf_core
 )
 
 if(LLF_ENABLE_LLM)
+    find_package(CURL REQUIRED)
     target_compile_definitions(llf_core PUBLIC LLF_ENABLE_LLM)
+    target_link_libraries(llf_core PRIVATE CURL::libcurl)
 endif()
 
 if(LLF_ENABLE_CRASH)
@@ -60,7 +62,7 @@ target_link_libraries(llf_core PUBLIC Threads::Threads)
 if(LLF_BUILD_EXAMPLES)
     add_subdirectory(examples)
 endif()
-
+add_subdirectory(apps)
 add_subdirectory(tools/cli)
 
 # Tests (using CTest)

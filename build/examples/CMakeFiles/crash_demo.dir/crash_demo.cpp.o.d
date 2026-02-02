@@ -1,6 +1,6 @@
 examples/CMakeFiles/crash_demo.dir/crash_demo.cpp.o: \
   /Users/himanshudongre/Desktop/lemon_logger/examples/crash_demo.cpp \
-  /Users/himanshudongre/Desktop/lemon_logger/examples/../src/crash/crash_handler.hpp \
+  /Users/himanshudongre/Desktop/lemon_logger/include/llf/crash_handler.hpp \
   /Users/himanshudongre/Desktop/lemon_logger/include/llf/llf.hpp \
   /Users/himanshudongre/Desktop/lemon_logger/include/llf/breadcrumbs.hpp \
   /Users/himanshudongre/Desktop/lemon_logger/include/llf/logging.hpp \
@@ -885,4 +885,7 @@ examples/CMakeFiles/crash_demo.dir/crash_demo.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/thread \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/this_thread.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/thread.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/sstream
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/sstream \
+  /Users/himanshudongre/Desktop/lemon_logger/include/llf/sinks.hpp \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/fstream \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iostream

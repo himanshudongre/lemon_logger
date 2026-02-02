@@ -880,6 +880,7 @@ CMakeFiles/llf_core.dir/src/core/logger.cpp.o: \
   /Users/himanshudongre/Desktop/lemon_logger/build/_deps/json-src/include/nlohmann/detail/macro_unscope.hpp \
   /Users/himanshudongre/Desktop/lemon_logger/build/_deps/json-src/include/nlohmann/thirdparty/hedley/hedley_undef.hpp \
   /Users/himanshudongre/Desktop/lemon_logger/src/core/sinks.hpp \
+  /Users/himanshudongre/Desktop/lemon_logger/include/llf/sinks.hpp \
   /Users/himanshudongre/Desktop/lemon_logger/include/llf/breadcrumbs.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/thread \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/this_thread.h \

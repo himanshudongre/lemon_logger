@@ -96,6 +96,7 @@ breadcrumbs_demo_EXTERNAL_OBJECTS =
 examples/breadcrumbs_demo: examples/CMakeFiles/breadcrumbs_demo.dir/breadcrumbs_demo.cpp.o
 examples/breadcrumbs_demo: examples/CMakeFiles/breadcrumbs_demo.dir/build.make
 examples/breadcrumbs_demo: libllf_core.a
+examples/breadcrumbs_demo: /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/libcurl.tbd
 examples/breadcrumbs_demo: examples/CMakeFiles/breadcrumbs_demo.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable breadcrumbs_demo"
 	cd /Users/himanshudongre/Desktop/lemon_logger/build/examples && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/breadcrumbs_demo.dir/link.txt --verbose=$(VERBOSE)

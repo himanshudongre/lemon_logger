@@ -96,6 +96,7 @@ crash_demo_EXTERNAL_OBJECTS =
 examples/crash_demo: examples/CMakeFiles/crash_demo.dir/crash_demo.cpp.o
 examples/crash_demo: examples/CMakeFiles/crash_demo.dir/build.make
 examples/crash_demo: libllf_core.a
+examples/crash_demo: /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/libcurl.tbd
 examples/crash_demo: examples/CMakeFiles/crash_demo.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/himanshudongre/Desktop/lemon_logger/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable crash_demo"
 	cd /Users/himanshudongre/Desktop/lemon_logger/build/examples && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/crash_demo.dir/link.txt --verbose=$(VERBOSE)
